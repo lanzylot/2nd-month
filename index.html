@@ -43,7 +43,8 @@ h1{font-size:clamp(2.3rem,7vw,4.7rem);line-height:1.1;margin:16px 0;color:#53694
 .reveal.visible{opacity:1;transform:translateY(0)}
 
 
-@media(max-width:680px) {
+
+@media (max-width: 680px) {
   main {
     padding: 14px 18px 45px;
   }
@@ -52,44 +53,50 @@ h1{font-size:clamp(2.3rem,7vw,4.7rem);line-height:1.1;margin:16px 0;color:#53694
     padding: 38px 8px 24px;
   }
 
+  /* Stack photos and letter vertically */
   .section,
   .section.reverse {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    margin: 28px 0 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin: 35px 0 48px;
   }
 
-  .section.reverse .photo-wrap {
-    order: 0;
-  }
-
+  /* Keep photos above their corresponding text */
   .photo-wrap {
+    width: 100%;
     padding: 0;
+    justify-content: center;
+    order: -1;
   }
 
+  /* Photo frames */
   .polaroid {
-    width: min(85%, 300px);
-    padding: 9px 9px 34px;
+    width: min(75%, 280px);
+    padding: 9px 9px 36px;
     transform: rotate(-2deg);
   }
 
   .polaroid img {
-    aspect-ratio: 4/4.5;
+    aspect-ratio: 4 / 4.5;
   }
 
   .polaroid figcaption {
     font-size: 0.85rem;
   }
 
+  /* Letter text */
   .copy {
-    font-size: 0.98rem;
-    line-height: 1.7;
+    width: 100%;
+    font-size: 1rem;
+    line-height: 1.75;
     padding: 0 2px;
   }
 
   .copy h2 {
-    font-size: 1.5rem;
     text-align: center;
+    font-size: 1.5rem;
     margin-bottom: 10px;
   }
 
@@ -97,6 +104,7 @@ h1{font-size:clamp(2.3rem,7vw,4.7rem);line-height:1.1;margin:16px 0;color:#53694
     margin-bottom: 10px;
   }
 
+  /* Second-to-last letter box */
   .note {
     width: 100%;
     margin: 35px auto;
@@ -104,6 +112,7 @@ h1{font-size:clamp(2.3rem,7vw,4.7rem);line-height:1.1;margin:16px 0;color:#53694
     transform: none;
   }
 
+  /* Final letter box */
   .closing {
     width: 100%;
     margin: 35px auto;
@@ -118,55 +127,8 @@ h1{font-size:clamp(2.3rem,7vw,4.7rem);line-height:1.1;margin:16px 0;color:#53694
   .footer {
     margin-top: 25px;
   }
-  
-  .section,
-  .section.reverse {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    margin: 35px 0 48px;
-  }
-
-  .section.reverse .photo-wrap {
-    order: 0;
-  }
-
-  .photo-wrap {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .polaroid {
-    width: min(75%, 280px);
-    padding: 9px 9px 36px;
-    transform: rotate(-2deg) !important;
-  }
-
-  .copy {
-    width: 100%;
-    font-size: 1rem;
-    line-height: 1.75;
-    padding: 0 2px;
-  }
-
-  .copy h2 {
-    text-align: center;
-    font-size: 1.5rem;
-  }
-
-  .note {
-    width: 100%;
-    margin: 35px auto;
-    transform: none;
-  }
-
-  .closing {
-    width: 100%;
-    margin: 35px auto;
-    border-radius: 22px;
-  }
 }
+
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 </style>
